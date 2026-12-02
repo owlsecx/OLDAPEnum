@@ -1,0 +1,6 @@
+/OLDAPEnum
+*.exe
+*.test
+*.out
+dist/
+build/
