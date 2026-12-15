@@ -180,21 +180,7 @@ func actionLDAPUAC() {
 	banner()
 	fmt.Println("  " + col("⬡  DECODE UAC", CY+B))
 	fmt.Println()
-	v := atoiOr(prompt("userAccountControl (int or 0xHEX)"), -1)
-	if strings.HasPrefix(strings.ToLower(prompt("")), "") {
-		// already got v; allow hex via strconv
-	}
-	raw := prompt("value again if hex (or blank to use previous int)")
-	if raw != "" {
-		if strings.HasPrefix(strings.ToLower(raw), "0x") {
-			n, err := strconv.ParseInt(raw[2:], 16, 64)
-			if err == nil {
-				v = int(n)
-			}
-		} else {
-			v = atoiOr(raw, v)
-		}
-	}
+	v := parseUAC(prompt("userAccountControl (int or 0xHEX)"))
 	if v < 0 {
 		warnMsg("invalid")
 		pause()

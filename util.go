@@ -385,6 +385,16 @@ func atoiOr(s string, def int) int {
 	return n
 }
 
+// parseUAC reads a userAccountControl value given as decimal ("66048")
+// or hex ("0x10200"). It returns -1 if the input is not a valid value.
+func parseUAC(s string) int {
+	n, err := strconv.ParseUint(strings.TrimSpace(s), 0, 32)
+	if err != nil {
+		return -1
+	}
+	return int(n)
+}
+
 func clampInt(v, lo, hi int) int {
 	if v < lo {
 		return lo

@@ -52,6 +52,9 @@ func runSelfTest() int {
 	check("decodeUAC(0x80000) = TRUSTED_FOR_DELEGATION", containsStr(decodeUAC(0x80000), "TRUSTED_FOR_DELEGATION"))
 	check("decodeUAC(0x10200) decodes multiple flags", len(decodeUAC(0x10200)) == 2)
 	check("decodeUAC(0) = empty", len(decodeUAC(0)) == 0)
+	check("parseUAC reads decimal", parseUAC("66048") == 0x10200)
+	check("parseUAC reads hex", parseUAC("0x400000") == 0x400000 && parseUAC(" 0X10200 ") == 0x10200)
+	check("parseUAC rejects junk and negatives", parseUAC("abc") == -1 && parseUAC("-5") == -1 && parseUAC("") == -1)
 	check("uacFlags has 512=NORMAL_ACCOUNT", uacFlags[0x200] == "NORMAL_ACCOUNT")
 
 	// LDIF parser.
